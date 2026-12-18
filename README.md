@@ -21,12 +21,16 @@ I work at the seam between executive AI strategy and production systems engineer
 - **[brandforge](https://github.com/lyncar98/brandforge)** — Brand-as-Code: declare a brand's full visual and copy kit in one JSON spec; BrandForge diffs desired vs. live state, synthesizes assets on Luma `uni-1` + Anthropic Claude, and tracks cost like Terraform for creative assets.
 
 #### 4. Software Architecture & Python Foundations
+- **[production-agent-loop](https://github.com/lyncar98/production-agent-loop)** (`week-01`) — *1% Better Systems Engineering* weekly series: starting from a ~90-line pure-Python agent loop (`typing.Protocol` seam, `MappingProxyType` frozen frames, 1-to-1 `tool_call_id` invariant) and layering one production invariant every week (monotonic budgets, $O(1)$ `deque` rate limits, pause/resume continuations, queue-decoupled streaming, short-transaction CAS leases + crash repair, DNS-pinned SSRF egress, and zero-downtime keyring rotation).
 - **[aequum](https://github.com/lyncar98/aequum)** — Composable 12-package Python hexagonal (ports & adapters) toolkit (`core`, `di`, `fastapi`, `sqlalchemy`, `redis`, `s3`, `resilience`, and observability).
 - **[hexagonal-python-reference](https://github.com/lyncar98/hexagonal-python-reference)** — Standalone, zero-framework multi-domain reference application demonstrating strict inward dependency rules enforced by automated architectural boundary tests.
 
 ---
 
 ### Technical writing ([Medium `@lyndon.carlson`](https://medium.com/@lyndon.carlson))
+
+#### 1% Better Systems Engineering (`production-agent-loop`)
+1. **[Week 1: The 35-Line Agent Loop Is a Lie (Seams and the Transcript Invariant)](https://github.com/lyncar98/production-agent-loop/blob/main/docs/week-01-seams-and-transcript-invariant.md)** *(Dec 2026)* — decoupling loop state machines via `typing.Protocol` + `ScriptedModel`, enforcing real value immutability (`MappingProxyType`), and preventing mid-batch `HTTP 400` session corruption ([`production-agent-loop` `tag: week-01`](https://github.com/lyncar98/production-agent-loop/tree/week-01)).
 
 #### Custom-Model Inference, Post-Training & Cloud Infrastructure (`Qwen3.6-35B-A3B` on AWS EKS & Blackwell SM120)
 1. **[“Plan My Whole Year”: The Request That Made Us Build Our Own Model](https://medium.com/@lyndon.carlson/plan-my-whole-year-the-request-that-made-us-build-our-own-model-18d82c57751a)** *(Nov 2026)* — why chained curriculum planning broke frontier API unit economics and pushed us to own our model stack.
